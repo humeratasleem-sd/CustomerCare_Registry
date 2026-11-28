@@ -107,7 +107,7 @@ const Login = () => {
         <div className="bg-slate-50 dark:bg-slate-850 border border-slate-150 dark:border-slate-800/50 p-3 rounded-2xl text-[10px] text-slate-500 mt-4 leading-relaxed text-left">
           <p className="font-semibold text-slate-700 dark:text-slate-300">Demo Administrative Details:</p>
           <p className="mt-1"><strong>Email:</strong> admin@customercare.com</p>
-          <p><strong>Password:</strong> AdminPassword123!</p>
+          <p><strong>Password:</strong> Admin@123</p>
         </div>
       </div>
     </div>

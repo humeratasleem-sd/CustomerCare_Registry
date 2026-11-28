@@ -17,7 +17,11 @@ const validateRegister = [
   (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).json({ success: false, errors: errors.array() });
+      return res.status(400).json({
+        success: false,
+        message: errors.array()[0]?.msg || 'Please check the registration information.',
+        errors: errors.array()
+      });
     }
     next();
   }
@@ -34,7 +38,11 @@ const validateLogin = [
   (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).json({ success: false, errors: errors.array() });
+      return res.status(400).json({
+        success: false,
+        message: errors.array()[0]?.msg || 'Please check the login information.',
+        errors: errors.array()
+      });
     }
     next();
   }

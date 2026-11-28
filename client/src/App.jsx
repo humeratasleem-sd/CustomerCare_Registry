@@ -26,6 +26,7 @@ import ManageUsers from './pages/ManageUsers';
 import Profile from './pages/Profile';
 import SupportTickets from './pages/SupportTickets';
 import Settings from './pages/Settings';
+import Home from './pages/Home';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           {/* Public Auth Routes */}
+          <Route path="/" element={<Home />} />
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -43,9 +45,6 @@ function App() {
 
           {/* Protected Dashboard Routes */}
           <Route element={<DashboardLayout />}>
-            {/* Redirect root to login which handles redirection to dashboard if authenticated */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
-            
             {/* Customer Dashboard */}
             <Route path="/customer-dashboard" element={<CustomerDashboard />} />
             <Route path="/support-tickets" element={<SupportTickets />} />

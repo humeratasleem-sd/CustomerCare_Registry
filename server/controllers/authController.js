@@ -68,6 +68,12 @@ exports.register = async (req, res) => {
       message: 'Registration successful! Please check your email (or server logs) to verify your account.'
     });
   } catch (error) {
+    if (error && error.code === 11000) {
+      return res.status(400).json({
+        success: false,
+        message: 'User already exists with this email address'
+      });
+    }
     res.status(500).json({ success: false, message: error.message });
   }
 };
